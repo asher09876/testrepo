@@ -1,0 +1,450 @@
+/* =====================================================
+   COMMON / GLOBAL STYLES
+===================================================== */
+
+
+/* ---------- Color Palette ---------- */
+
+:root {
+
+    --dark-red: #5a0b18;
+
+    --deep-red: #420611;
+
+    --champagne-pink: #f7e4e1;
+
+    --soft-pink: #fff7f3;
+
+    --accent-pink: #d98b91;
+
+    --text: #35151a;
+
+    --muted: #795b60;
+
+    --white: #ffffff;
+
+    --border: #efd8d5;
+
+}
+
+
+/* ---------- Reset ---------- */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    font-family: "DM Sans", sans-serif;
+
+    background: var(--soft-pink);
+
+    color: var(--text);
+
+    line-height: 1.6;
+
+}
+
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+
+}
+
+
+button {
+
+    font-family: inherit;
+
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar {
+
+    height: 82px;
+
+    padding: 0 6%;
+
+    background: var(--dark-red);
+
+    color: var(--white);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+}
+
+
+/* ---------- Brand ---------- */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.brand-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    border: 1px solid rgba(255,255,255,0.5);
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 24px;
+
+}
+
+
+.brand-text h2 {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+}
+
+
+.brand-text span {
+
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 11px;
+
+    opacity: 0.7;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+/* ---------- Desktop Navigation ---------- */
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 27px;
+
+}
+
+
+.nav-links a {
+
+    position: relative;
+
+    padding: 30px 0;
+
+    font-size: 14px;
+
+    color: rgba(255,255,255,0.72);
+
+    transition: 0.25s ease;
+
+}
+
+
+.nav-links a:hover {
+
+    color: var(--white);
+
+}
+
+
+.nav-links a.active {
+
+    color: var(--white);
+
+}
+
+
+.nav-links a.active::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: 20px;
+
+    height: 2px;
+
+    background: var(--accent-pink);
+
+    border-radius: 5px;
+
+}
+
+
+
+
+/* =====================================================
+   COMMON BUTTONS
+===================================================== */
+
+.primary-btn,
+.secondary-btn,
+.cta-button {
+
+    display: inline-block;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.25s ease;
+
+}
+
+
+.primary-btn {
+
+    background: var(--dark-red);
+
+    color: var(--white);
+
+}
+
+
+.primary-btn:hover {
+
+    background: var(--deep-red);
+
+    transform: translateY(-2px);
+
+}
+
+
+.secondary-btn {
+
+    border: 1px solid var(--dark-red);
+
+    color: var(--dark-red);
+
+}
+
+
+.secondary-btn:hover {
+
+    background: rgba(90, 11, 24, 0.06);
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+
+    padding: 40px 8%;
+
+    background: var(--dark-red);
+
+    color: var(--white);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+}
+
+
+.footer-brand strong {
+
+    display: block;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 18px;
+
+}
+
+
+.footer-brand span {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 12px;
+
+    opacity: 0.7;
+
+}
+
+
+.footer-links {
+
+    display: flex;
+
+    gap: 20px;
+
+}
+
+
+.footer-links a {
+
+    font-size: 12px;
+
+    opacity: 0.75;
+
+    transition: 0.2s;
+
+}
+
+
+.footer-links a:hover {
+
+    opacity: 1;
+
+}
+
+
+footer > p {
+
+    font-size: 11px;
+
+    opacity: 0.6;
+
+}
+
+
+/* =====================================================
+   COMMON RESPONSIVE NAVIGATION
+===================================================== */
+
+@media (max-width: 1200px) {
+
+    .nav-links {
+
+        gap: 17px;
+
+    }
+
+    .nav-links a {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+@media (max-width: 1000px) {
+
+    .nav-links {
+
+        display: none;
+
+    }
+
+    .mobile-menu {
+
+        display: block;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        height: 70px;
+
+        padding: 0 5%;
+
+    }
+
+    .mobile-nav {
+
+        top: 70px;
+
+    }
+
+    .brand-text h2 {
+
+        font-size: 16px;
+
+    }
+
+    .brand-text span {
+
+        font-size: 10px;
+
+    }
+
+    footer {
+
+        padding: 35px 6%;
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+}

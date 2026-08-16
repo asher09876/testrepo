@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Track your period, symptoms, lifestyle and daily health information."
+    >
+
+    <title>Cycle Calendar | PCOS/PCOD Health Support</title>
+
+
+    <!-- Fonts -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Shared / Navbar CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/styles.css"
+    >
+
+
+    <!-- Calendar CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/calendar.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+
+            <div class="brand-icon">
+                ♡
+            </div>
+
+            <div class="brand-text">
+
+                <h2>
+                    PCOS/PCOD
+                </h2>
+
+                <span>
+                    Health Support
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a
+                href="calendar.html"
+                class="active"
+            >
+                Calendar
+            </a>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="analysis.html">
+                Analysis
+            </a>
+
+            <a href="food.html">
+                Food
+            </a>
+
+            <a href="chatbot.html">
+                Chatbot
+            </a>
+
+            <a href="ultrasound.html">
+                Ultrasound
+            </a>
+
+            <a href="profile.html">
+                Profile
+            </a>
+
+        </nav>
+
+
+        <button
+            class="mobile-menu"
+            id="mobileMenu"
+            aria-label="Open navigation menu"
+        >
+            ☰
+        </button>
+
+    </header>
+
+
+    <!-- Mobile Navigation -->
+
+    <div
+        class="mobile-nav"
+        id="mobileNav"
+    >
+
+        <a href="index.html">Home</a>
+
+        <a href="calendar.html">Calendar</a>
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a href="analysis.html">Analysis</a>
+
+        <a href="food.html">Food</a>
+
+        <a href="chatbot.html">Chatbot</a>
+
+        <a href="ultrasound.html">Ultrasound</a>
+
+        <a href="profile.html">Profile</a>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="calendar-page">
+
+
+        <!-- Page heading -->
+
+        <section class="page-intro">
+
+            <span class="eyebrow">
+                CYCLE TRACKER
+            </span>
+
+            <h1>
+                Your Cycle Calendar
+            </h1>
+
+            <p>
+                Record your period, symptoms, lifestyle and
+                daily health information in a few simple steps.
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             CALENDAR + ENTRY AREA
+        ================================================== -->
+
+        <section class="tracker-layout">
+
+
+            <!-- =============================================
+                 CALENDAR
+            ============================================== -->
+
+            <div class="calendar-card">
+
+                <div class="calendar-header">
+
+                    <button
+                        class="month-button"
+                        id="previousMonth"
+                        aria-label="Previous month"
+                    >
+                        ‹
+                    </button>
+
+
+                    <div>
+
+                        <h2 id="calendarMonth">
+                            August 2026
+                        </h2>
+
+                        <button
+                            class="today-button"
+                            id="todayButton"
+                        >
+                            Today
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="month-button"
+                        id="nextMonth"
+                        aria-label="Next month"
+                    >
+                        ›
+                    </button>
+
+                </div>
+
+
+                <div class="calendar-weekdays">
+
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                    <span>Sun</span>
+
+                </div>
+
+
+                <div
+                    class="calendar-grid"
+                    id="calendarGrid"
+                >
+                    <!-- JavaScript generates dates -->
+                </div>
+
+
+                <div class="calendar-legend">
+
+                    <span>
+                        <i class="legend-dot period-dot"></i>
+                        Period
+                    </span>
+
+                    <span>
+                        <i class="legend-dot selected-dot"></i>
+                        Selected
+                    </span>
+
+                    <span>
+                        <i class="legend-dot today-dot"></i>
+                        Today
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =============================================
+                 ENTRY WIZARD
+            ============================================== -->
+
+            <div class="entry-card">
+
+
+                <!-- Wizard heading -->
+
+                <div class="wizard-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            DAILY ENTRY
+                        </span>
+
+                        <h2>
+                            Log your health
+                        </h2>
+
+                    </div>
+
+                    <span
+                        class="step-counter"
+                        id="stepCounter"
+                    >
+                        Step 1 of 15
+                    </span>
+
+                </div>
+
+
+                <!-- Progress bar -->
+
+                <div class="progress-container">
+
+                    <div
+                        class="progress-bar"
+                        id="progressBar"
+                    ></div>
+
+                </div>
+
+
+                <!-- =========================================
+                     STEP 1 — DATE
+                ========================================== -->
+
+                <section
+                    class="form-step active"
+                    data-step="1"
+                >
+
+                    <div class="step-number">
+                        01
+                    </div>
+
+                    <h3>
+                        What date are you logging?
+                    </h3>
+
+                    <p class="step-description">
+                        Choose the day you want to record.
+                    </p>
+
+
+                    <div class="form-group">
+
+                        <label for="entryDate">
+                            Entry date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="entryDate"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <span></span>
+
+                        <button
+                            type="button"
+                            class="next-button"
+                        >
+                            Next
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 2 — ENTRY TYPE
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="2"
+                >
+
+                    <div class="step-number">
+                        02
+                    </div>
+
+                    <h3>
+                        What are you logging?
+                    </h3>
+
+                    <p class="step-description">
+                        Choose the type of entry.
+                    </p>
+
+
+                    <div class="choice-grid three-columns">
+
+                        <button
+                            type="button"
+                            class="choice-card"
+                            data-group="entryType"
+                            data-value="period"
+                        >
+
+                            <span class="choice-icon">
+                                ♡
+                            </span>
+
+                            <strong>
+                                Period
+                            </strong>
+
+                            <small>
+                                Period-related entry
+                            </small>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="choice-card"
+                            data-group="entryType"
+                            data-value="ovulation"
+                        >
+
+                            <span class="choice-icon">
+                                ◉
+                            </span>
+
+                            <strong>
+                                Ovulation
+                            </strong>
+
+                            <small>
+                                Ovulation-related entry
+                            </small>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="choice-card"
+                            data-group="entryType"
+                            data-value="note"
+                        >
+
+                            <span class="choice-icon">
+                                ✎
+                            </span>
+
+                            <strong>
+                                Note
+                            </strong>
+
+                            <small>
+                                General health note
+                            </small>
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button
+                            type="button"
+                            class="back-button"
+                        >
+                            ← Back
+                        </button>
+
+                        <button
+                            type="button"
+                            class="next-button"
+                        >
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 3 — PERIOD
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="3"
+                    data-conditional="period"
+                >
+
+                    <div class="step-number">
+                        03
+                    </div>
+
+                    <h3>
+                        Tell us about your period
+                    </h3>
+
+                    <p class="step-description">
+                        Record your flow and spotting.
+                    </p>
+
+
+                    <div class="sub-form-section">
+
+                        <label>
+                            Period flow
+                        </label>
+
+
+                        <div class="choice-grid four-columns">
+
+                            <button
+                                type="button"
+                                class="choice-card compact"
+                                data-group="flow"
+                                data-value="light"
+                            >
+                                Light
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice-card compact"
+                                data-group="flow"
+                                data-value="medium"
+                            >
+                                Medium
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice-card compact"
+                                data-group="flow"
+                                data-value="heavy"
+                            >
+                                Heavy
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice-card compact"
+                                data-group="flow"
+                                data-value="super-heavy"
+                            >
+                                Super heavy
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="sub-form-section">
+
+                        <label>
+                            Spotting
+                        </label>
+
+
+                        <div class="choice-grid two-columns">
+
+                            <button
+                                type="button"
+                                class="choice-card compact"
+                                data-group="spotting"
+                                data-value="red"
+                            >
+                                Red
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice-card compact"
+                                data-group="spotting"
+                                data-value="brown"
+                            >
+                                Brown
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button
+                            type="button"
+                            class="back-button"
+                        >
+                            ← Back
+                        </button>
+
+                        <button
+                            type="button"
+                            class="next-button"
+                        >
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 4 — FEELINGS
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="4"
+                >
+
+                    <div class="step-number">
+                        04
+                    </div>
+
+                    <h3>
+                        How are you feeling?
+                    </h3>
+
+                    <p class="step-description">
+                        Select everything that describes your mood.
+                    </p>
+
+
+                    <div class="choice-grid">
+
+                        <button type="button" class="choice-card multi" data-group="feelings" data-value="mood-swings">Mood swings</button>
+
+                        <button type="button" class="choice-card multi" data-group="feelings" data-value="not-in-control">Not in control</button>
+
+                        <button type="button" class="choice-card multi" data-group="feelings" data-value="fine">Fine</button>
+
+                        <button type="button" class="choice-card multi" data-group="feelings" data-value="happy">Happy</button>
+
+                        <button type="button" class="choice-card multi" data-group="feelings" data-value="sad">Sad</button>
+
+                        <button type="button" class="choice-card multi" data-group="feelings" data-value="angry">Angry</button>
+
+                        <button type="button" class="choice-card multi" data-group="feelings" data-value="anxious">Anxious</button>
+
+                        <button type="button" class="choice-card multi" data-group="feelings" data-value="insecure">Insecure</button>
+
+                        <button type="button" class="choice-card multi" data-group="feelings" data-value="irritable">Irritable</button>
+
+                        <button type="button" class="choice-card multi" data-group="feelings" data-value="excited">Excited</button>
+
+                        <button type="button" class="choice-card multi" data-group="feelings" data-value="confident">Confident</button>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button type="button" class="back-button">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="next-button">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 5 — PAIN
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="5"
+                >
+
+                    <div class="step-number">
+                        05
+                    </div>
+
+                    <h3>
+                        Are you experiencing any pain?
+                    </h3>
+
+                    <p class="step-description">
+                        Select all symptoms that apply.
+                    </p>
+
+
+                    <div class="choice-grid">
+
+                        <button type="button" class="choice-card multi" data-group="pain" data-value="pain-free">Pain free</button>
+
+                        <button type="button" class="choice-card multi" data-group="pain" data-value="cramps">Cramps</button>
+
+                        <button type="button" class="choice-card multi" data-group="pain" data-value="ovulation">Ovulation</button>
+
+                        <button type="button" class="choice-card multi" data-group="pain" data-value="tender-breasts">Tender breasts</button>
+
+                        <button type="button" class="choice-card multi" data-group="pain" data-value="headache">Headache</button>
+
+                        <button type="button" class="choice-card multi" data-group="pain" data-value="migraine">Migraine</button>
+
+                        <button type="button" class="choice-card multi" data-group="pain" data-value="back-pain">Back pain</button>
+
+                        <button type="button" class="choice-card multi" data-group="pain" data-value="tummy-ache">Tummy ache</button>
+
+                        <button type="button" class="choice-card multi" data-group="pain" data-value="joint-pain">Joint pain</button>
+
+                        <button type="button" class="choice-card multi" data-group="pain" data-value="leg-pain">Leg pain</button>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button type="button" class="back-button">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="next-button">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 6 — SLEEP
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="6"
+                >
+
+                    <div class="step-number">
+                        06
+                    </div>
+
+                    <h3>
+                        How did you sleep?
+                    </h3>
+
+                    <p class="step-description">
+                        Record your sleep quality and duration.
+                    </p>
+
+
+                    <div class="sub-form-section">
+
+                        <label>
+                            Sleep quality
+                        </label>
+
+
+                        <div class="choice-grid">
+
+                            <button type="button" class="choice-card multi" data-group="sleepQuality" data-value="trouble-falling-asleep">
+                                Trouble falling asleep
+                            </button>
+
+                            <button type="button" class="choice-card multi" data-group="sleepQuality" data-value="deep-sleep">
+                                Deep sleep
+                            </button>
+
+                            <button type="button" class="choice-card multi" data-group="sleepQuality" data-value="waking-up">
+                                Waking up at night
+                            </button>
+
+                            <button type="button" class="choice-card multi" data-group="sleepQuality" data-value="tired">
+                                Woke up tired
+                            </button>
+
+                            <button type="button" class="choice-card multi" data-group="sleepQuality" data-value="refreshed">
+                                Woke up refreshed
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="sleepTime">
+                            Sleep time
+                        </label>
+
+                        <input
+                            type="text"
+                            id="sleepTime"
+                            placeholder="e.g. 7h 30m"
+                        >
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button type="button" class="back-button">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="next-button">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 7 — SEX LIFE
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="7"
+                >
+
+                    <div class="step-number">
+                        07
+                    </div>
+
+                    <h3>
+                        Intimate health
+                    </h3>
+
+                    <p class="step-description">
+                        This section is optional and kept private.
+                    </p>
+
+
+                    <div class="choice-grid">
+
+                        <button type="button" class="choice-card multi" data-group="sexLife" data-value="protected">
+                            Protected
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="sexLife" data-value="unprotected">
+                            Unprotected
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="sexLife" data-value="masturbation">
+                            Masturbation
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="sexLife" data-value="painful-intercourse">
+                            Painful intercourse
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="sexLife" data-value="orgasm">
+                            Orgasm
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="sexLife" data-value="no-orgasm">
+                            No orgasm
+                        </button>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button type="button" class="back-button">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="next-button">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 8 — ENERGY & SOCIAL
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="8"
+                >
+
+                    <div class="step-number">
+                        08
+                    </div>
+
+                    <h3>
+                        Energy & social life
+                    </h3>
+
+
+                    <div class="sub-form-section">
+
+                        <label>
+                            Energy
+                        </label>
+
+                        <div class="choice-grid four-columns">
+
+                            <button type="button" class="choice-card compact" data-group="energy" data-value="exhausted">
+                                Exhausted
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="energy" data-value="tired">
+                                Tired
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="energy" data-value="ok">
+                                OK
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="energy" data-value="energetic">
+                                Energetic
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="sub-form-section">
+
+                        <label>
+                            Social life
+                        </label>
+
+                        <div class="choice-grid">
+
+                            <button type="button" class="choice-card compact" data-group="socialLife" data-value="argumentative">
+                                Argumentative
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="socialLife" data-value="supportive">
+                                Supportive
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="socialLife" data-value="irritating">
+                                Irritating
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="socialLife" data-value="moderate">
+                                Moderate
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button type="button" class="back-button">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="next-button">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 9 — CRAVINGS
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="9"
+                >
+
+                    <div class="step-number">
+                        09
+                    </div>
+
+                    <h3>
+                        What are you craving?
+                    </h3>
+
+                    <p class="step-description">
+                        Select any cravings you've noticed.
+                    </p>
+
+
+                    <div class="choice-grid">
+
+                        <button type="button" class="choice-card multi" data-group="cravings" data-value="sweet">
+                            Sweet
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="cravings" data-value="salty">
+                            Salty
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="cravings" data-value="greasy">
+                            Greasy
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="cravings" data-value="spicy">
+                            Spicy
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="cravings" data-value="carbs">
+                            Carbs
+                        </button>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button type="button" class="back-button">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="next-button">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 10 — SKIN & SCALP
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="10"
+                >
+
+                    <div class="step-number">
+                        10
+                    </div>
+
+                    <h3>
+                        Skin & scalp
+                    </h3>
+
+
+                    <div class="sub-form-section">
+
+                        <label>
+                            Skin
+                        </label>
+
+                        <div class="choice-grid">
+
+                            <button type="button" class="choice-card multi" data-group="skin" data-value="acne">
+                                Acne
+                            </button>
+
+                            <button type="button" class="choice-card multi" data-group="skin" data-value="good">
+                                Good
+                            </button>
+
+                            <button type="button" class="choice-card multi" data-group="skin" data-value="oily">
+                                Oily
+                            </button>
+
+                            <button type="button" class="choice-card multi" data-group="skin" data-value="dry">
+                                Dry
+                            </button>
+
+                            <button type="button" class="choice-card multi" data-group="skin" data-value="itchy">
+                                Itchy
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="sub-form-section">
+
+                        <label>
+                            Scalp
+                        </label>
+
+                        <div class="choice-grid">
+
+                            <button type="button" class="choice-card multi" data-group="scalp" data-value="oily">
+                                Oily
+                            </button>
+
+                            <button type="button" class="choice-card multi" data-group="scalp" data-value="dry">
+                                Dry
+                            </button>
+
+                            <button type="button" class="choice-card multi" data-group="scalp" data-value="hair-loss">
+                                Hair loss
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button type="button" class="back-button">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="next-button">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 11 — BODY
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="11"
+                >
+
+                    <div class="step-number">
+                        11
+                    </div>
+
+                    <h3>
+                        Body & digestion
+                    </h3>
+
+
+                    <div class="form-group">
+
+                        <label for="weight">
+                            Weight (kg)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="weight"
+                            min="0"
+                            step="0.1"
+                            placeholder="e.g. 62.5"
+                        >
+
+                    </div>
+
+
+                    <div class="sub-form-section">
+
+                        <label>
+                            Digestion
+                        </label>
+
+                        <div class="choice-grid three-columns">
+
+                            <button type="button" class="choice-card compact" data-group="digestion" data-value="ok">
+                                OK
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="digestion" data-value="gassy">
+                                Gassy
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="digestion" data-value="bloated">
+                                Bloated
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="sub-form-section">
+
+                        <label>
+                            Stool
+                        </label>
+
+                        <div class="choice-grid three-columns">
+
+                            <button type="button" class="choice-card compact" data-group="stool" data-value="ok">
+                                OK
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="stool" data-value="constipation">
+                                Constipation
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="stool" data-value="diarrhea">
+                                Diarrhea
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button type="button" class="back-button">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="next-button">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 12 — EXERCISE
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="12"
+                >
+
+                    <div class="step-number">
+                        12
+                    </div>
+
+                    <h3>
+                        Physical activity
+                    </h3>
+
+
+                    <div class="sub-form-section">
+
+                        <label>
+                            Cardio
+                        </label>
+
+                        <div class="choice-grid four-columns">
+
+                            <button type="button" class="choice-card compact" data-group="cardio" data-value="no">
+                                No
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="cardio" data-value="low">
+                                Low
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="cardio" data-value="moderate">
+                                Moderate
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="cardio" data-value="extensive">
+                                Extensive
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="sub-form-section">
+
+                        <label>
+                            Weight lifting
+                        </label>
+
+                        <div class="choice-grid four-columns">
+
+                            <button type="button" class="choice-card compact" data-group="weightLifting" data-value="no">
+                                No
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="weightLifting" data-value="low">
+                                Low
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="weightLifting" data-value="moderate">
+                                Moderate
+                            </button>
+
+                            <button type="button" class="choice-card compact" data-group="weightLifting" data-value="extensive">
+                                Extensive
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button type="button" class="back-button">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="next-button">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 13 — MEDICATION
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="13"
+                >
+
+                    <div class="step-number">
+                        13
+                    </div>
+
+                    <h3>
+                        Medication
+                    </h3>
+
+                    <p class="step-description">
+                        Select any medication you've taken.
+                    </p>
+
+
+                    <div class="choice-grid">
+
+                        <button type="button" class="choice-card multi" data-group="medication" data-value="hrt">
+                            HRT
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="medication" data-value="painkillers">
+                            Painkillers
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="medication" data-value="antihistamine">
+                            Antihistamine
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="medication" data-value="antibiotics">
+                            Antibiotics
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="medication" data-value="progesterone">
+                            Progesterone
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="medication" data-value="testosterone">
+                            Testosterone
+                        </button>
+
+                        <button type="button" class="choice-card multi" data-group="medication" data-value="emergency-contraception">
+                            Emergency contraception
+                        </button>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button type="button" class="back-button">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="next-button">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 14 — BIRTH CONTROL
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="14"
+                >
+
+                    <div class="step-number">
+                        14
+                    </div>
+
+                    <h3>
+                        Birth control pill
+                    </h3>
+
+                    <p class="step-description">
+                        Record your pill status for this day.
+                    </p>
+
+
+                    <div class="choice-grid two-columns">
+
+                        <button type="button" class="choice-card compact" data-group="birthControl" data-value="taken">
+                            Taken
+                        </button>
+
+                        <button type="button" class="choice-card compact" data-group="birthControl" data-value="missed-late">
+                            Missed / late
+                        </button>
+
+                        <button type="button" class="choice-card compact" data-group="birthControl" data-value="double-dose">
+                            Double dose
+                        </button>
+
+                        <button type="button" class="choice-card compact" data-group="birthControl" data-value="no-pill-day">
+                            No pill day
+                        </button>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button type="button" class="back-button">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="next-button">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     STEP 15 — NOTES
+                ========================================== -->
+
+                <section
+                    class="form-step"
+                    data-step="15"
+                >
+
+                    <div class="step-number">
+                        15
+                    </div>
+
+                    <h3>
+                        Anything else?
+                    </h3>
+
+                    <p class="step-description">
+                        Add any notes you'd like to remember.
+                    </p>
+
+
+                    <div class="form-group">
+
+                        <label for="notes">
+                            Notes
+                        </label>
+
+                        <textarea
+                            id="notes"
+                            rows="6"
+                            placeholder="Write anything you'd like to record..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="save-message" id="saveMessage"></div>
+
+
+                    <div class="step-actions">
+
+                        <button
+                            type="button"
+                            class="back-button"
+                        >
+                            ← Back
+                        </button>
+
+                        <button
+                            type="button"
+                            class="save-button"
+                            id="saveEntry"
+                        >
+                            Save Entry
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RECENT ENTRIES
+        ================================================== -->
+
+        <section class="recent-section">
+
+            <div class="section-heading-left">
+
+                <div>
+
+                    <span class="eyebrow">
+                        YOUR RECORDS
+                    </span>
+
+                    <h2>
+                        Recent Entries
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="clear-button"
+                    id="clearEntries"
+                >
+                    Clear saved entries
+                </button>
+
+            </div>
+
+
+            <div
+                class="entries-list"
+                id="entriesList"
+            >
+
+                <div class="empty-state">
+
+                    <span>
+                        ♡
+                    </span>
+
+                    <p>
+                        No entries yet. Start by logging your first day.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Disclaimer -->
+
+        <p class="health-disclaimer">
+
+            Health information and cycle predictions are estimates
+            based on recorded information and are not a medical diagnosis.
+
+        </p>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <div class="footer-brand">
+
+            <strong>
+                PCOS/PCOD Health Support
+            </strong>
+
+            <span>
+                Supporting your health journey with technology.
+            </span>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="profile.html">
+                Profile
+            </a>
+
+            <a href="chatbot.html">
+                AI Chatbot
+            </a>
+
+        </div>
+
+
+        <p>
+            © 2026 PCOS/PCOD Health Support
+        </p>
+
+    </footer>
+
+
+    <script src="js/calendar.js"></script>
+
+</body>
+
+</html>
